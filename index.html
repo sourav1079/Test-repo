@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskNest - Modern Task Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="greeting-area">
+                    <h1 id="greetingMsg">Good Morning!</h1>
+                    <p id="currentDate">Monday, Jan 1, 2024</p>
+                </div>
+                <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="progress-section glass-card">
+                <div class="progress-header">
+                    <h2>Daily Progress</h2>
+                    <span id="progressText">0 / 0 Completed</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Input Section -->
+        <main class="main-content">
+            <div class="add-task-section glass-card">
+                <div class="input-group">
+                    <i class="fa-solid fa-list-check input-icon"></i>
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+                </div>
+                <div class="task-options">
+                    <div class="option-group">
+                        <label for="prioritySelect"><i class="fa-solid fa-flag"></i> Priority</label>
+                        <select id="prioritySelect">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="dueDateInput"><i class="fa-regular fa-calendar"></i> Due Date</label>
+                        <input type="date" id="dueDateInput">
+                    </div>
+                    <button id="addTaskBtn" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls (Search & Filter) -->
+            <div class="controls-section glass-card">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- Task List Area -->
+            <div class="task-list-container">
+                <ul id="taskList" class="task-list">
+                    <!-- Tasks will be injected here dynamically -->
+                </ul>
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-illustration">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3>No tasks found</h3>
+                    <p>You're all caught up! Enjoy your day or add a new task.</p>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="footer-actions glass-card">
+                <button id="clearCompletedBtn" class="secondary-btn">
+                    <i class="fa-solid fa-broom"></i> Clear Completed
+                </button>
+                <button id="clearAllBtn" class="danger-btn">
+                    <i class="fa-solid fa-trash"></i> Clear All
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <h3>Are you sure?</h3>
+            <p>This action will permanently delete all your tasks and cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="secondary-btn">Cancel</button>
+                <button id="confirmDeleteBtn" class="danger-btn">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editing Modal -->
+    <div id="editModal" class="modal-overlay hidden">
+        <div class="modal-content glass-card edit-modal">
+            <h3>Edit Task</h3>
+            <div class="input-group">
+                <input type="text" id="editTaskInput">
+            </div>
+            <div class="task-options" style="margin-top: 1rem;">
+                <div class="option-group">
+                    <label>Priority</label>
+                    <select id="editPrioritySelect">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>Due Date</label>
+                    <input type="date" id="editDueDateInput">
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 1.5rem;">
+                <button id="cancelEditBtn" class="secondary-btn">Cancel</button>
+                <button id="saveEditBtn" class="primary-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
